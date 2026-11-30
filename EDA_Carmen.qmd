@@ -271,6 +271,48 @@ soil %>%
  {cor(.$veght, .$garden_apscount)} # R = -0.03
 ```
 
+# Relationship between soil health indicators and aps count 
+```{r}
+# creating a table with the means to average the replicates by site and microhabitat for this EDA
+soil <- soil %>%
+    group_by(site, microhabitat) %>%
+    mutate(avg_nh4 = mean(nh4_ug_g), avg_no3 = mean(no3_ug_g), avg_cbh = mean(cbh_mmol_g_h),
+            avg_arthct = mean(total), avg_classct = mean(n_class))
+
+# Mean NH4 vs. Arthropod Count
+soil %>% 
+    group_by(site, microhabitat) %>%
+    ggplot(aes(x = avg_nh4, y = avg_arthct, color = microhabitat)) +
+    geom_point() 
+
+# Mean NH4 vs. Arthropod Class Count
+soil %>% 
+    group_by(site, microhabitat) %>%
+    ggplot(aes(x = avg_nh4, y = avg_classct, color = microhabitat)) +
+    geom_point() 
+
+# Mean NO3 vs. Arthropod Count
+soil %>% 
+    group_by(site, microhabitat) %>%
+    ggplot(aes(x = avg_no3, y = avg_arthct, color = microhabitat)) +
+    geom_point() 
+# Mean NO3 vs. Arthropod Class Count
+soil %>% 
+    group_by(site, microhabitat) %>%
+    ggplot(aes(x = avg_no3, y = avg_classct, color = microhabitat)) +
+    geom_point() 
+# Mean CBH vs. Arthropod Count
+soil %>% 
+    group_by(site, microhabitat) %>%
+    ggplot(aes(x = avg_cbh, y = avg_arthct, color = microhabitat)) +
+    geom_point() 
+# Mean CBH vs. Arthropod Class Count
+soil %>% 
+    group_by(site, microhabitat) %>%
+    ggplot(aes(x = avg_cbh, y = avg_classct, color = microhabitat)) +
+    geom_point() 
+```
+
 # Log Transforming Data 
 Going to log transform variables of interest to see if the spread of variables become less skewed. This would mean using a linear model with a Normal distribution is more plausible. If data still looks really skewed, we can use a different distribution family in the models. 
 
@@ -333,7 +375,8 @@ soil %>%
     group_by(site) %>%
     summarize(meanCBH = mean(cbh_mmol_g_h, na.rm = TRUE)) %>%
     ggplot(aes(x = log10(meanCBH))) + geom_density()
-# pretty normally distributed 
+# pretty normally distributed
+# Technically, there is no need for me to transform this data for my models because I am working with already utilizes a log link function on the data and also uses a Poisson distribution, not a Normal one. However, knowing these continuous variables are quite skewed lets us know that we definitely need to pay attention to the diagnostic plots. 
 ```
 
 
@@ -426,4 +469,32 @@ simulateResiduals(fittedModel = soil_arthct_mh_interaction, plot = TRUE)
 # Running diagnostic plots for soil_arthct_mh_interaction model
 simulateResiduals(fittedModel = garden_ab_mhint_model, plot = TRUE)
 # deviation really significant
+```
+
+```{r}
+# Visualization plots 
+# Plotting avgNH4 and NO3 side by side using pivot longer 
+soil %>%
+    pivot_longer(
+        cols = c(avg_nh4, avg_no3), 
+        names_to = "nitrogen_measure", 
+        values_to = "avg_concentration") %>%
+    ggplot(aes(
+        x = avg_concentration, 
+        y = avg_arthct, 
+        color = nitrogen_measure)) + 
+    geom_point(
+        size = 1) + 
+    labs(
+        x = "Mean Nitrogen Concentration (µg per g of soil)", 
+        y = "Mean Arthropod Count", 
+        title = "Soil Concentration Effect on Arthropod Count",
+        caption = "Data is averaged across Site + Microhabitat (e.g., Aptos + Path)") +
+     theme(axis.title = element_text(size = 14), plot.caption = element_text(hjust = 0.5)) +
+    scale_color_manual(
+        name = "Nitrogen Measure", 
+        values = c("#56B4E9", "#D55E00"), 
+        labels = c("Ammonium (NH4)", "Nitrate (NO3)")) +
+    theme_bw(base_size = 12) 
+
 ```
