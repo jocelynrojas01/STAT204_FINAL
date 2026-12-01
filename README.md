@@ -41,7 +41,7 @@ How is soil arthropod functional diversity associated with soil properties, incl
 This project integrates four data sets capturing ecological variation within and across 15 urban community gardens.
 
 | Data Set | Description | Key Variables |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | `arthropod` | Soil arthropod taxonomy | Taxonomic groups: class, order, family |
 | `soil` | Physical and chemical soil health properties | Inorganic N, bulk density, CBH enzyme |
 | `landscape` | Land cover composition within a 250-m buffer surrounding each garden | Open, urban, natural, agricultural land cover |

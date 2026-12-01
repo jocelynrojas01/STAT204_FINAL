@@ -7,10 +7,10 @@ editor: visual
 ### Loading Data Tables
 
 ```{r}
-landscape_data <- read.csv("data/raw/garden_landscape.csv")
-local_data <- read.csv("data/raw/garden_local.csv")
-macro_aps_data <- read.csv("data/raw/macro_aps.csv")
-soil_data <- read.csv("data/raw/soil_health.csv")
+landscape_data <- read.csv("../data/raw/garden_landscape.csv")
+local_data <- read.csv("../data/raw/garden_local.csv")
+macro_aps_data <- read.csv("../data/raw/macro_aps.csv")
+soil_data <- read.csv("../data/raw/soil_health.csv")
 ```
 
 ### Loading Relevant Packages
