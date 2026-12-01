@@ -254,12 +254,13 @@ sim_res_1 <- simulateResiduals(fittedModel = model_1)
 plot(sim_res_1)
 
 ## model 2: mulch and arthropod abundance
-model_2 <- glmer(total ~ mulch + microhabitat + (1 | site),
+model_2 <- glmer(total ~ mulch*microhabitat + (1 | site),
                  data = soil,
                  family = poisson()) 
 
 summary(model_2)
 sim_res_2 <- simulateResiduals(fittedModel = model_2)
+
 plot(sim_res_2)
 ```
 
