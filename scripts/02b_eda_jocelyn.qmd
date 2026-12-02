@@ -18,7 +18,7 @@ library(DHARMa)      ## for model diagnostics
 
 ```{r}
 ## to convert NAs into zeros in data table
-soil <- read_csv("data/processed/soil.csv") %>%    ## reads in csv file
+soil <- read_csv("../data/processed/soil.csv") %>%    ## reads in csv file
   mutate(total = replace_na(total, 0),             ## changes "total" variable
          n_class = replace_na(n_class, 0))         ## changes "n_class" variable
 
@@ -254,7 +254,7 @@ sim_res_1 <- simulateResiduals(fittedModel = model_1)
 plot(sim_res_1)
 
 ## model 2: mulch and arthropod abundance
-model_2 <- glmer(total ~ mulch + microhabitat + (1 | site),
+model_2 <- glmer(total ~ mulch * microhabitat + (1 | site),
                  data = soil,
                  family = poisson())
 

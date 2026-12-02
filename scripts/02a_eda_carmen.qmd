@@ -4,7 +4,6 @@ format: html
 editor: visual
 ---
 
-
 ```{r}
 library(tidyverse)
 library(ggplot2)     ## to make nice plots
@@ -14,7 +13,7 @@ library(lmerTest)
 ```
 
 ```{r}
-soil <- read_csv("data/processed/soil.csv") %>%    ## reads in csv file
+soil <- read_csv("../data/processed/soil.csv") %>% ## reads in csv file
   mutate(total = replace_na(total, 0),             ## changes "total" variable
          n_class = replace_na(n_class, 0))         ## changes "n_class" variable
 ```
@@ -70,7 +69,7 @@ soil %>%
 # It sort of just seems like the inverse of the relationship between urban land cover and aps count, again we have that outlier with 0 green cover and lots of arthropods. 
 ```
 
-- Honestly don't think there's really anything significant in land cover class vs. total aps count per garden, at least just looking across sites.
+-   Honestly don't think there's really anything significant in land cover class vs. total aps count per garden, at least just looking across sites.
 
 # Is there a relationship between percentage of urban land cover and soil health indicators?
 
@@ -99,11 +98,11 @@ soil %>%
 # Same kind of spread, not really any super strong relationship
 ```
 
-- Just from this quick EDA, there doesn't seem to be a really strong relationship between percentage of urban land cover and any of the soil health indicators.
+-   Just from this quick EDA, there doesn't seem to be a really strong relationship between percentage of urban land cover and any of the soil health indicators.
 
 # Exploring garden characteristic variables
 
-- Specifically, herbspp, numtreeshrub, and veght herbspp: \# of plant species recorded in a sample plot (proxy for plant diversity/richness) numtreeshrub: total \# of tree and shrub individuals in sample plot (proxy for plant abundance) veght: average height (cm) of herbaceous vegetation within a sample plot
+-   Specifically, herbspp, numtreeshrub, and veght herbspp: \# of plant species recorded in a sample plot (proxy for plant diversity/richness) numtreeshrub: total \# of tree and shrub individuals in sample plot (proxy for plant abundance) veght: average height (cm) of herbaceous vegetation within a sample plot
 
 ```{r}
 summary(soil$herbspp)
@@ -271,7 +270,8 @@ soil %>%
  {cor(.$veght, .$garden_apscount)} # R = -0.03
 ```
 
-# Relationship between soil health indicators and aps count 
+# Relationship between soil health indicators and aps count
+
 ```{r}
 # creating a table with the means to average the replicates by site and microhabitat for this EDA
 soil <- soil %>%
@@ -313,15 +313,11 @@ soil %>%
     geom_point() 
 ```
 
-# Log Transforming Data 
-Going to log transform variables of interest to see if the spread of variables become less skewed. This would mean using a linear model with a Normal distribution is more plausible. If data still looks really skewed, we can use a different distribution family in the models. 
+# Log Transforming Data
 
-Variables to log-transform
-Model 1
-* percent of urban land cover vs. total aps count 
-* percent of urban land cover vs. n class count
-* herbspp vs. aps count by garden AND n class count
-* numtreeshrub vs. aps count by garden AND n class count
+Going to log transform variables of interest to see if the spread of variables become less skewed. This would mean using a linear model with a Normal distribution is more plausible. If data still looks really skewed, we can use a different distribution family in the models.
+
+Variables to log-transform Model 1 \* percent of urban land cover vs. total aps count \* percent of urban land cover vs. n class count \* herbspp vs. aps count by garden AND n class count \* numtreeshrub vs. aps count by garden AND n class count
 
 ```{r}
 # log transform URBAN250M variable
@@ -349,11 +345,7 @@ soil %>%
 # This one looks more normally distributed. Might be best to use this garden characteristic in a linear model
 ```
 
-Model 2
-* NH4 vs. total aps count AND n class
-* NO3 vs. total aps count AND n class
-* CBH vs. total aps count AND n class
-
+Model 2 \* NH4 vs. total aps count AND n class \* NO3 vs. total aps count AND n class \* CBH vs. total aps count AND n class
 
 ```{r}
 # log transforming NH4
@@ -379,8 +371,8 @@ soil %>%
 # Technically, there is no need for me to transform this data for my models because I am working with already utilizes a log link function on the data and also uses a Poisson distribution, not a Normal one. However, knowing these continuous variables are quite skewed lets us know that we definitely need to pay attention to the diagnostic plots. 
 ```
 
-
 # Modeling Soil Health Indicators Effect on Arthropod Abundance and Richness
+
 ```{r}
 # Create a mixed model looking at the effects of soil health indicators (NH4, NO3, CBH) on arthropod count (abundance). Scaling predictors because CBH has different units
 
@@ -453,10 +445,8 @@ summary(garden_rich_ht_model)
 ```
 
 # Checking Residual Plots for Significant Models
-significant models to check plots for:
-- soil_arthct_mh_interaction
-- garden_ab_mhint_model
 
+significant models to check plots for: - soil_arthct_mh_interaction - garden_ab_mhint_model
 
 ```{r}
 # Running diagnostic plots for soil_arthct_mh_interaction model
