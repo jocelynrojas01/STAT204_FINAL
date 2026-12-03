@@ -18,9 +18,9 @@ library(DHARMa)      ## for model diagnostics
 
 ```{r}
 ## to convert NAs into zeros in data table
-soil <- read_csv("../data/processed/soil.csv") %>%    ## reads in csv file
-  mutate(total = replace_na(total, 0),             ## changes "total" variable
-         n_class = replace_na(n_class, 0))         ## changes "n_class" variable
+soil <- read_csv("../data/processed/soil.csv") %>%  ## reads in csv file
+  mutate(total = replace_na(total, 0),              ## changes "total" variable
+         n_class = replace_na(n_class, 0))          ## changes "n_class" variable
 
 ## to view first couple rows of data
 head(soil)
@@ -49,6 +49,12 @@ head(soil)
 -   Do the number of different class types (n_class) vary by micro-habitat (garden bed vs pathway) across garden sites?
 
 -   Does arthropod abundance (total number of soil arthropods) vary across micro-habitat types?
+
+*Micro-habitat and Soil Health*
+
+- Does soil inorganic nitrogen content vary across micro-habitats?
+
+- Does soil enzyme activity vary across micro-habitats?
 
 #### Ground Cover and Soil Arthropods
 
@@ -241,7 +247,7 @@ hist(soil$no3_ug_g)   ## right skewed
 #### Models 1-2: Ground Cover and Arthropod Richness and Microhabitat
 
 ```{r}
-## model 1: mulch and arthropod richness
+## model 1: mulch and arthropod class richness
 model_1 <- glmer(n_class ~ mulch + microhabitat + (1 | site),
                  data = soil,
                  family = poisson())
@@ -302,7 +308,7 @@ plot(sim_res_5)
 #### Plot 1: Average APS Class Count and Mulch
 
 ```{r}
-ggplot(cover_aps, aes(x = mean_mulch, y = mean_class)) +
+classAPS_plot <- ggplot(cover_aps, aes(x = mean_mulch, y = mean_class)) +
   geom_smooth(        ## regression line and 95% confidence interval
     method = "lm",
     se = TRUE,
@@ -341,7 +347,7 @@ cover_soil_long <- cover_soil |>
     names_to = "nitrogen_form",
     values_to = "mean_concentration")
 
-ggplot(cover_soil_long,
+inorgN_plot <- ggplot(cover_soil_long,
        aes(x = mean_mulch,
            y = mean_concentration,
            color = nitrogen_form,
@@ -374,3 +380,17 @@ ggplot(cover_soil_long,
     axis.text = element_text(color = "black"),
     axis.title = element_text(size = 12))
 ```
+
+#### Exporting Figures
+
+```{r}
+library(here) ## to use here function to export figures
+
+## arthropod class richness and mulch plot
+ggsave(filename = here("figures", "classAPS_plot.png"), plot = classAPS_plot)
+
+## inorganic nitrogen and mulch plot
+ggsave(filename = here("figures", "inorgN_plot.png"), plot = inorgN_plot)
+
+```
+
