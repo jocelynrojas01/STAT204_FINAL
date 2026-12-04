@@ -82,7 +82,7 @@ soil %>%
 # It sort of just seems like the inverse of the relationship between urban land cover and aps count, again we have that outlier with 0 green cover and lots of arthropods. 
 ```
 
-- Conclusion: I don't think there's really anything significant in land cover class vs. total aps count per garden, at least just looking across sites.
+-   Conclusion: I don't think there's really anything significant in land cover class vs. total aps count per garden, at least just looking across sites.
 
 Soil Health Indicators and Urban Land Cover
 
@@ -109,11 +109,11 @@ soil %>%
 # Same kind of spread, not really any super strong relationship
 ```
 
-- Just from this quick EDA, there doesn't seem to be a really strong relationship between percentage of urban land cover and any of the soil health indicators.
+-   Just from this quick EDA, there doesn't seem to be a really strong relationship between percentage of urban land cover and any of the soil health indicators.
 
 # Exploring Garden Characteristic Variables
 
-- Specifically, herbspp, numtreeshrub, and veght herbspp: \# of plant species recorded in a sample plot (proxy for plant diversity/richness) numtreeshrub: total \# of tree and shrub individuals in sample plot (proxy for plant abundance) veght: average height (cm) of herbaceous vegetation within a sample plot
+-   Specifically, herbspp, numtreeshrub, and veght herbspp: \# of plant species recorded in a sample plot (proxy for plant diversity/richness) numtreeshrub: total \# of tree and shrub individuals in sample plot (proxy for plant abundance) veght: average height (cm) of herbaceous vegetation within a sample plot
 
 Summary Statistics for Garden Characteristics
 
@@ -519,5 +519,9 @@ simulateResiduals(fittedModel = garden_ab_mhint_model, plot = TRUE)
 Exporting Plots
 
 ```{r}
-ggsave(filename = "figures/nitrogen_plot.png", plot = nitrogen_plot, width = 8, height = 6, dpi = 3000)
+## this line of code did not work
+## ggsave(filename = "figures/nitrogen_plot.png", plot = nitrogen_plot, width = 8, height = 6, dpi = 3000)
+
+library(here)
+ggsave(filename = here("figures", "nitrogen_plot.png"), plot = nitrogen_plot)
 ```
