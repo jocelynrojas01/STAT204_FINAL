@@ -41,7 +41,7 @@ How is soil arthropod abundance and richness associated with soil properties?
 This project integrates four data sets capturing ecological variation within and across 15 urban community gardens.
 
 | Raw Data Sets | Description | Key Variables |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | `macro_aps.csv` | Soil arthropod taxonomy | Taxonomic groups: class, order, family |
 | `soil_health.csv` | Physical and chemical soil health properties | Inorganic N, bulk density, CBH enzyme |
 | `garden_landscape.csv` | Land cover composition within a 250-m buffer surrounding each garden | Open, urban, natural, agricultural land cover |
@@ -56,7 +56,7 @@ This project integrates four data sets capturing ecological variation within and
 This data set describes the physical characteristics, vegetation composition, and sampling information for each urban garden.
 
 | Variable | Description |
-|:-----------------------------------|:-----------------------------------|
+|:---|:---|
 | `month` | Category of sample dates in 2026. March: 3/19–3/24; June: 6/25–7/15; August: 8/4–8/8. |
 | `site` | Name or shorthand used for each garden site. |
 | `county` | County where the garden is located (Santa Clara, Santa Cruz, or Monterey). |
@@ -90,7 +90,7 @@ This data set describes the composition of surrounding land cover within multipl
 #### Landscape variable and land cover classifications
 
 | Variable | Description | NLCD categories |
-|:-----------------------|:-----------------------|:-----------------------|
+|:---|:---|:---|
 | `Open250m` | Open habitat, including lawns, parks, and golf courses. | 21 |
 | `Urban250m` | Urban habitat, including low-, medium-, and high-intensity development. | 22, 23, 24 |
 | `Natural250m` | Natural habitat, including deciduous, evergreen, and mixed forests, shrub/scrub, and grassland/herbaceous areas. | 41, 42, 43, 52, 71 |
@@ -105,7 +105,7 @@ This data set contains soil sample identifiers, sampling locations, and soil hea
 #### Sample information
 
 | Variable | Description |
-|:-----------------------------------|:-----------------------------------|
+|:---|:---|
 | `sample_id` | Unique sample identifier. Format consists of a two-letter code representing the garden site, sampling round, micro-habitat type (cultivated bed or fallow pathway), and replicate. |
 | `microhabitat` | Soil sampling location: garden beds and garden pathways experiencing varying levels of management and disturbance. |
 | `replicate` | Soil samples collected in triplicate, with three samples per micro-habitat per garden. |
@@ -113,7 +113,7 @@ This data set contains soil sample identifiers, sampling locations, and soil hea
 #### Soil health indicators
 
 | Variable | Description |
-|:-----------------------------------|:-----------------------------------|
+|:---|:---|
 | `nh4_ug_g` | Micrograms of ammonium (NH4) nitrogen per gram of dry soil. |
 | `no3_ug_g` | Micrograms of nitrate (NO3) nitrogen per gram of dry soil. |
 | `cbh_mmol_g_h` | Millimoles of product per gram of dry soil per hour. Measures the potential catalytic activity of the extracellular enzyme cellobiohydrolase (CBH) in a soil sample. |
@@ -126,7 +126,7 @@ This data set contains soil sample identifiers, sampling locations, and soil hea
 This dataset describes soil arthropod community composition, taxonomic classification, and ecological-morphological characteristics.
 
 | Variable | Description |
-|:-----------------------------------|:-----------------------------------|
+|:---|:---|
 | `region` | Region where the garden is located in relation to Santa Cruz County (North, Central, or South). |
 | `size_category` | Arthropod size classification: macro (\> 2 mm) and meso (\< 2 mm), determined using a sieve. |
 | `class` | Taxonomic classification at the class level (lowest taxonomic specificity). |

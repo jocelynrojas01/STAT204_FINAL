@@ -52,9 +52,9 @@ head(soil)
 
 *Micro-habitat and Soil Health*
 
-- Does soil inorganic nitrogen content vary across micro-habitats?
+-   Does soil inorganic nitrogen content vary across micro-habitats?
 
-- Does soil enzyme activity vary across micro-habitats?
+-   Does soil enzyme activity vary across micro-habitats?
 
 #### Ground Cover and Soil Arthropods
 
@@ -393,4 +393,3 @@ ggsave(filename = here("figures", "classAPS_plot.png"), plot = classAPS_plot)
 ggsave(filename = here("figures", "inorgN_plot.png"), plot = inorgN_plot)
 
 ```
-
