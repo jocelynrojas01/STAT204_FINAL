@@ -1,0 +1,252 @@
+---
+title: "STAT 204 Final Report: Multi-scale Drivers of Soil Arthropod Communities and Soil Health in Urban Gardens"
+format:
+  plos-pdf:
+    number-sections: false
+    journal:
+      # This is an identifier for the target journal: 
+      # from https://plos.org/resources/writing-center/ following submission guidelines link, the identifier is the part of the URL after https://journals.plos.org/<id>/s/submission-guidelines
+      id: plosone
+    include-in-header:
+      text: |
+        % Remove comment for double spacing
+        % \usepackage{setspace} 
+        % \doublespacing
+author:
+  - name: Carmen Marshall
+    equal-contributor: true
+    affiliations:
+      - ref: aff1
+    corresponding: true
+    email: cmarsha1@ucsc.edu 
+
+  - name: Jocelyn Rojas
+    equal-contributor: true
+    affiliations:
+      - ref: aff1
+    corresponding: true
+    email: jrojas15@ucsc.edu
+    
+  - name: with University of California, Santa Cruz
+    group: true
+author-notes:
+  equal-contributor: These authors contributed equally to this work.
+  deceased: Deceased
+
+  
+affiliations:
+  - id: aff1
+    name: Environmental Studies, University of California, Santa Cruz
+    city: Santa Cruz
+    state: California
+    country: United States
+ 
+
+bibliography: bibliography.bib 
+---
+
+``` yaml
+format:
+  plos-pdf:
+    journal:
+      id: water
+```
+
+## Introduction
+
+paste introduction here
+
+## Research Questions
+
+Main Research Question: How do **garden characteristics** and **surrounding landscape types** influence **soil arthropod communities** and **soil health indicators** in urban gardens in the Central Coast of California?
+
+1.  How does urban land cover surrounding urban gardens influence observed arthropod abundance and richness?
+2.  How do different garden characteristics and microhabitats influence arthropod abundance and richness?
+
+## Exploratory Data Analysis
+
+The first set of questions to be explored for the broader project included the following:
+
+1.  **How do land cover and garden-level characteristics affect arthropod abundance and richness?**
+
+2.  **How do soil health indicators, namely ammonium (NH4), nitrate (NO3), and CBH enzyme activity influence arthropod abundance and richness?**
+
+For this portion of EDA, we explored the distributions of the variables of interest and performed some simple comparisons of how they all seemed to influence one another. 
+
+1.  **Land Cover, Garden Characteristics, and Arthropods**
+
+While examining land cover, we focused on urban land cover (urban250m) as a variable of interest. There was a lot of variability in the percentage of urban land cover across gardens, and it did not seem to have any strong relationship with Total Arthropod Count or any of the soil health indicators. The three garden characteristics of interest (herbspp, numtreeshrub, veght) appeared to be a little skewed, but not extremely so. The number of unique plant species (herbspp) and vegetation height were the most correlated of the characteristics, with a correlation coefficient of 0.46. Looking at garden characteristics versus total arthropod count, there was not any strong relationship between any of the variables. 
+
+2.  **Soil Health Indicators and Arthropods**
+
+In order to do some exploratory analysis on the relationship between soil health indicators and arthropod abundance and richness, we averaged the measurements of soil health indicators across the 3 replicates per microhabitat for each garden, and did the same for the total arthropod count and arthropod class count. This meant we were examining averages for all of the variables. Common across all plots, there were two outliers that may have been skewing the perceived relationship: one with overall high NH4 and NO3, and one with an unusually high number of observed arthropods. However, there was not any strong pattern that appeared between NH4, NO3, CBH, or arthropod count or class count. As observed when removing one of the aforementioned outliers from a plot displaying the distribution of urban land cover, the trend between the other data does not seem to change much, suggesting it is not significant to remove these outliers at this time. Because the same is so small, this would also give the model less to work with. Plots of NO3 and NH4 against Total Arthropod Count did show some clustering on the bottom left hand side.
+
+## Methods
+
+For the data and questions this project is trying to answer, we utilized **generalized linear mixed models** to analyze our data. Using GLMMs was the appropriate choice because of the structure of our data, which would lead to more complex models than is feasible from using a simple linear regression. 
+
+The dataset is quite nested, consisting of 15 garden sites that are separated into observations for two microhabitats (garden bed vs. path) that display 3 sample replicates each. The garden sites were not chosen randomly and many site-related factors that have not been analyzed, such as garden management, elevation, and microclimates could play a role in affecting changes in our outcome variables of interest. For that reason, it is necessary that our models are able to hold garden site as a random effect, suggesting that a GLMM is the best choice for analyzing the data. 
+
+Several of our models use total arthropod count and arthropod class count as a proxy for arthropod abundance and richness, respectively. These two variables are represented as counts in our dataset, meaning that quite a few of the models will use a GLMM with a random effect and the Poisson distribution family. 
+
+While some of our other models used a Gamma or Tweedie distribution family, we utilized the same equation to model with random effects:
+
+$$
+\log(\mu) = X\beta + Zu
+$$
+
+Where *X* is the fixed-effects/predictors design matrix with parameter \ensuremath{\beta} for predictor coefficients, *Z* is the random-effects design matrix, and *u* is the parameter for random effects (Coull & Agresti, 2003). The log-link function allows our model's output to remain positive numbers for the sake of our count data, whereas a linear regression equation could produce negative values that would not make sense in the context of our variables.
+
+The assumptions necessary for the validity of these models are independence of observations, sufficient sample size, independence between the random effect and the predictors, and using the appropriate distribution family. The satisfaction of these assumptions will be tested and reported through our analysis of the model diagnostic plots later in the report.
+
+#### Key R Packages Used
+
+**tidyverse:** Wickham H, Averick M, Bryan J, Chang W, McGowan LD, François R, Grolemund G, Hayes A, Henry L, Hester J, Kuhn M, Pedersen TL, Miller E, Bache SM, Müller K, Ooms J, Robinson D, Seidel DP, Spinu V, Takahashi K, Vaughan D, Wilke C, Woo K, Yutani H (2019). “Welcome to the tidyverse.” \_Journal of Open Source Software\_, \*4\*(43), 1686. doi:10.21105/joss.01686 \<<https://doi.org/10.21105/joss.01686>\>.
+
+**ggplot2:** H. Wickham. ggplot2: Elegant Graphics for Data Analysis. Springer-Verlag New York, 2016.
+
+**glmmTMB:**  Mollie E. Brooks, Kasper Kristensen, Koen J. van Benthem, Arni Magnusson, Casper W. Berg, Anders Nielsen, Hans J. Skaug, Martin Maechler and Benjamin M. Bolker (2017). glmmTMB Balances Speed and Flexibility Among Packages for Zero-inflated Generalized Linear Mixed Modeling. The R Journal, 9(2), 378-400. doi: 10.32614/RJ-2017-066.
+
+**lme4:** Douglas Bates, Martin Maechler, Ben Bolker, Steve Walker (2015). Fitting Linear Mixed-Effects Models Using lme4. Journal of Statistical Software, 67(1), 1-48. doi:10.18637/jss.v067.i01.
+
+**DHARMa:** Hartig F (2026). \_DHARMa: Residual Diagnostics for Hierarchical (Multi-Level / Mixed) Regression Models\_. doi:10.32614/CRAN.package.DHARMa \<https://doi.org/10.32614/CRAN.package.DHARMa\>. R package version 0.5.1, \<[https://CRAN.R-project.org/package=DHARMa](https://cran.r-project.org/package=DHARMa)\>.
+
+## Results
+
+### Modeling Landscape and Plant Diversity Garden Characteristics with Soil Arthropod Abundance and Richness
+
+Three models each were made for the relationship between garden characteristics and arthropod abundance and richness. These contained urban land cover, plant diversity, and plant abundance as predictors, with “site” held at random effect. Separate models included an interaction term with “microhabitat” and “vegetation height” individually.
+
+Garden Characteristics and Arthropod Abundance (with \*microhabitat\* interaction)
+
+![Model Code (Garden Characteristics and Arthropods)](images/reportcode1.png)
+
+![Code Output (Garden Characteristics and Arthropods)](images/reportoutput1.png){width="352"}
+
+The code and output above suggests that microhabitat has a strong independent effect on arthropod abundance. Additionally, microhabitat may exhibit an interaction on the effects of urban land cover and number of plant species on arthropod abundance. Other models made for this research question, which included models without interaction terms, a model with vegetation height as an interaction term, and similar models analyzing arthropod richness, did not produce any significant results.
+
+### Modeling Soil Helath Indicators with Arthropod Abundance and Richness
+
+Two models each were made to look at the relationship between soil health indicators and arthropod abundance and richness. Models for both abundance and richness contained NH4, NO3, and CBH as predictors, with “site” held at random effect. For both abundance and richness, a model was created that inserted “microhabitat” as an interaction term to see if it had any effect on the relationship between the predictors and outcome variables.
+
+![Model Code (Soil Health and Arthropods)](images/reportcode2.png)
+
+![Figure 4: Code Output (Soil Health and Arthropods)](images/reportoutput2.png){width="387"}
+
+```         
+The output of the second model, which includes an interaction term, “microhabitat”, suggests that again, microhabitat has a strong independent effect on abundance, as well as an interaction effect on NH4, NO3, and CBH activity. Additionally, it also appears that CBH might have a main effect on abundance, though the p-value is on the boundary of statistical significance. Models that run the same predictors and interaction with Arthropod Class Count as the outcome did not yield any statistically significant results and are therefore not displayed in this report.
+```
+
+#### Diagnostic Plots
+
+Diagnostic plots were generated for the two models that suggested significance (shown above). For each model, a QQ plot and Residuals vs. Predicted plot displayed extremely significant deviation, suggesting that the data used for these models did not satisfy necessary assumptions. This may be due to the way that the variables are skewed, even when log-transformed; it also may be due to the small sample size affecting the distribution. Overall, the evaluation of these models suggests that different models or more data collection is necessary to further fit a proper model.
+
+### Modeling Ground Cover and Soil Arthropod Class Types
+
+### Modeling Ground Cover and Total Arthropod Abundance
+
+### Modeling Ground Cover and Soil Inorganic Nitrogen Content
+
+## Discussion and Conclusions
+
+### Garden & Landscape Features, Soil Health Indicators, and Arthropods:
+
+One model describing the effect of urban land cover and garden plant characteristics on arthropod abundance with an interaction term suggested that the interaction of microhabitat on % of urban land cover might lead to a positive effect on arthropod abundance, while the same interaction might produce a negative effect of the number of plant species on arthropod abundance. 
+
+```         
+Similarly, a model exploring the relationship between the three soil health indicators and arthropod abundance and an interaction term suggested that not only does microhabitat exhibit an independent positive effect on arthropod abundance, but also a positive interaction effect on nitrate and negative interaction effects on ammonium and CBH levels. 
+
+This could suggest that the change in microhabitat has an association with soil health and garden characteristics. In context, this makes sense as a garden path would have a different surface and management than a garden bed. 
+```
+
+However, the diagnostic plots suggested that this data was not fitted into an appropriate model which indicates that these findings should not be labeled as valid. Further model exploration is needed to examine whether the patterns found in this analysis reflect what is actually happening in context.
+
+### Local Garden Characteristics, Arthropods, and Soil Ecology:
+
+### Limitations and Future Directions
+
+The sample size is small with only 15 garden samples making up the dataset, which indicates a potentially lower statistical power as well as a possibility that the lower observation count is affecting the distribution families used in our modeling. This is only the first round of data collection on these sites, and further measurements would boost the statistical power and perhaps reveal a different distribution family to be used for analysis.
+
+```         
+Additionally, there are a number of other factors that were not measured that may be impactful on the variables of interest. For example, other garden management types such as the use of compost or cover crops were not recorded. These may be patterns that are missing from this data analysis and could be implicated in a subsequent project.
+
+As the discussion indicates, microhabitat appeared to have a strong independent effect in some models. The analysis did not extend to setting microhabitat as a random effect, which may reveal some patterns that were not shown in the current models. This could be a future direction for modeling.
+
+Lastly, the garden sites sampled are located in three distinct regions across the Central Coast, and measurements related to microclimates that may be present were not taken into account. This suggests that a further project might find some use in reporting climate data to incorporate into later modeling.
+```
+
+## References
+
+Adetsu, D. V., Arthur, E., Fu, Y., Cornelis, W., & Lamandé, M. (2024). Exploratory assessment of the SLAKES method to characterize aggregate stability across diverse soil types. Soil Science Society of America Journal, 88(4), 1086-1099.
+
+Altieri, M. A., Salazar-Rojas, A., Nicholls, C. I., & Giacomelli, A. (2025). Unleashing the potential of urban agroecology to reach biodiversity conservation, food security and climate resilience. Agriculture, 15(9), 909.
+
+Angst, G., Potapov, A., Joly, F. X., Angst, Š., Frouz, J., Ganault, P., & Eisenhauer, N. (2024). Conceptualizing soil fauna effects on labile and stabilized soil organic matter. Nature Communications, 15(1), 5005.
+
+Coull, B. A. & Agresti, A. (2003). Generalized log-linear models with random effects, with application to smoothing contingency tables. Statistical Modeling, 3, 251-271.
+
+Culliney, T. W. (2013). Role of arthropods in maintaining soil fertility. Agriculture, 3(4), 629-659.
+
+Doane, T. A., & Horwáth, W. R. (2003). Spectrophotometric determination of nitrate with a single reagent. Analytical letters, 36(12), 2713-2722.
+
+Don, A., Seidel, F., Leifeld, J., Kätterer, T., Martin, M., Pellerin, S., Emde, D., Seitz, D., & Chenu, C. (2024). Carbon sequestration in soils and climate change mitigation—Definitions and pitfalls. Global Change Biology, 30(1), e16983.
+
+Egerer, M. H., Philpott, S. M., Liere, H., Jha, S., Bichier, P., & Lin, B. B. (2018). People or place? Neighborhood opportunity influences community garden soil properties and soil-based ecosystem services. International Journal of Biodiversity Science, Ecosystem Services & Management, 14(1), 32–44. 
+
+German, D. P., Weintraub, M. N., Grandy, A. S., Lauber, C. L., Rinkes, Z. L., & Allison, S. D. (2011). Optimization of hydrolytic and oxidative enzyme methods for ecosystem studies. Soil Biology and Biochemistry, 43(7), 1387-1397.
+
+Lami, F., Zavatta, L., Morelli, A., Ciurli, A., Bazzocchi, G. G., & Vecchi, M. (2026). Complex interactions between local habitat features, landscape factors and seasonality shape soil microarthropod communities in urban green areas. Urban Ecosystems, 29(2)
+
+Lin, B. B., Egerer, M. H., Liere, H., Jha, S., Bichier, P., & Philpott, S. M. (2018). Local- and landscape-scale land cover affects microclimate and water use in urban gardens. Science of The Total Environment, 610–611, 570–575. 
+
+Neher, D. A., & Barbercheck, M. E. (2019). Soil microarthropods and soil health: Intersection of decomposition and pest suppression in agroecosystems. Insects, 10(12), 414.
+
+# Supporting information
+
+::: supp
+## S1 Fig. {#s1-fig}
+
+Bold the title sentence.
+
+Add descriptive text after the title of the item (optional).
+:::
+
+::: supp
+## S2 Fig. {#s2-fig}
+
+Lorem ipsum.
+
+Maecenas convallis mauris sit amet sem ultrices gravida. Etiam eget sapien nibh. Sed ac ipsum eget enim egestas ullamcorper nec euismod ligula. Curabitur fringilla pulvinar lectus consectetur pellentesque.
+:::
+
+::: supp
+## S1 File. {#s1-file}
+
+Lorem ipsum.
+:::
+
+::: supp
+## S1 Video. {#s1-video}
+
+Lorem ipsum.
+
+Maecenas convallis mauris sit amet sem ultrices gravida. Etiam eget sapien nibh. Sed ac ipsum eget enim egestas ullamcorper nec euismod ligula. Curabitur fringilla pulvinar lectus consectetur pellentesque.
+:::
+
+::: supp
+## S1 Appendix. {#s1-appendix}
+
+Lorem ipsum.
+
+Maecenas convallis mauris sit amet sem ultrices gravida. Etiam eget sapien nibh. Sed ac ipsum eget enim egestas ullamcorper nec euismod ligula. Curabitur fringilla pulvinar lectus consectetur pellentesque.
+:::
+
+::: supp
+## S1 Table. {#s1-table}
+
+Lorem ipsum.
+
+Maecenas convallis mauris sit amet sem ultrices gravida. Etiam eget sapien nibh. Sed ac ipsum eget enim egestas ullamcorper nec euismod ligula. Curabitur fringilla pulvinar lectus consectetur pellentesque.
+:::
+
+#
