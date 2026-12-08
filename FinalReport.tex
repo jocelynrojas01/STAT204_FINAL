@@ -46,49 +46,8 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 
-\usepackage{color}
-\usepackage{fancyvrb}
-\newcommand{\VerbBar}{|}
-\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
-% Add ',fontsize=\small' for more characters per line
-\usepackage{framed}
-\definecolor{shadecolor}{RGB}{241,243,245}
-\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
-\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
-\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
-\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
-\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
-\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
-\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
 
 \usepackage{longtable,booktabs,array}
-\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -197,9 +156,9 @@
 \fancyheadoffset[L]{2.25in}
 \fancyfootoffset[L]{2.25in}
 \lfoot{\today}
-% Remove comment for double spacing
-% \usepackage{setspace}
-% \doublespacing
+\geometry{left=1in,right=1in,top=0.85in,bottom=1in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
 \makeatletter
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \AtBeginDocument{%
@@ -244,10 +203,6 @@
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
-% fallback for those not using the hyperref driver hyperxmp:
-\makeatletter
-\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
-\makeatother
 \hypersetup{
   pdftitle={STAT 204 Final Report: Multi-scale Drivers of Soil Arthropod Communities and Soil Health in Urban Gardens},
   pdfauthor={Carmen Marshall; Jocelyn Rojas; with University of California, Santa Cruz},
@@ -307,18 +262,62 @@ Cruz, Santa Cruz, California, United States,
 
 \linenumbers
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{format}\KeywordTok{:}
-\AttributeTok{  }\FunctionTok{plos{-}pdf}\KeywordTok{:}
-\AttributeTok{    }\FunctionTok{journal}\KeywordTok{:}
-\AttributeTok{      }\FunctionTok{id}\KeywordTok{:}\AttributeTok{ water}
-\end{Highlighting}
-\end{Shaded}
-
 \subsection{Introduction}\label{introduction}
 
-paste introduction here
+Urban community gardens are multifunctional agroecosystems that
+contribute to nutritional security and urban biodiversity conservation
+(Altieri et al., 2025; Egerer et al., 2018). Yet, the capacity of urban
+gardens to deliver these socioecological ecosystem services is shaped by
+local garden characteristics (e.g.~vegetative diversity and complexity)
+and surrounding land use types (Lin et al., 2018). In California's
+Central Coast, community gardens are located in cities characterized by
+varying levels of urban development, open green spaces, and agricultural
+land. In addition to being located across heterogeneous cityscapes,
+urban gardens are cultivated by diverse communities allowing for a
+multitude of crops and garden practices to coexist within a single
+garden. Local habitat characteristics and surrounding landscape contexts
+can alter the communities and mechanisms that sustain healthy soil
+ecosystem functioning (Lami et al., 2026)
+
+In agroecosystems, soil fauna, including arthropods (e.g.~mites,
+beetles, ants) and micro-organisms (e.g.~bacteria and fungi), drive
+important soil biogeochemical processes (e.g.~nutrient cycling and
+carbon storage) that support food production (Angst et al., 2024; Neher
+\& Barbercheck 2019). Larger macrofaunas feeding, burrowing, and
+fragmentation activities accelerate decomposition and influence how
+organic material becomes available to microbial communities and plants
+(Culliney, 2013; Don et al., 2024). Their movement through soil also
+contributes to soil aggregation and the formation of pores which
+improves soil structure, water infiltration, and aeration. Despite their
+ecological significance, they are largely under-studied, while microbial
+communities have been considered the main drivers of organic matter
+decomposition and nutrient cycling in soil ecosystems. Therefore,
+\textbf{we aimed to investigate how garden-scale factors and surrounding
+landcover shape soil fauna communities and soil health in urban
+community gardens}.
+
+In July (2026), we collected soil samples from fifteen urban gardens in
+the Central Coast of California, capturing a range of soil types,
+climatic conditions, garden characteristics, and surrounding land cover.
+We collected samples in triplicates from garden beds and pathways to a
+depth of 10 cm, a layer characterized by high biological activity, to
+explore differences in soil fauna diversity and soil properties in
+cultivated and uncultivated garden areas. We extracted and sorted macro-
+and meso- arthropods from 90 composite soil samples and analyzed them
+for inorganic nitrogen (ammonium and nitrate) concentrations (Doane \&
+Horwáth, 2003), potential extracellular enzyme activity (German et al.,
+2011), bulk density, and aggregate stability (Adetsu et al., 2024). To
+capture garden-level variation, we measured vegetative diversity and
+complexity within a 20 x 20 meter focal plot established in each garden
+by conducting vegetation surveys in eight randomly located 1 x 1 meter
+quadrats. Within these subareas, we recorded herbaceous plant richness
+(e.g.~crops, ornamental plants, and weeds), measured the height of the
+tallest vegetation, and estimated ground cover composition (e.g.~bare
+soil, rocks, plant cover). We also measured canopy cover in five areas
+within the 20 x 20 meter plot. Additional garden characteristics
+including garden size and age are known for all sites and surrounding
+land use types have been quantified land cover data from the National
+Land Cover Data Base.
 
 \subsection{Research Questions}\label{research-questions}
 
@@ -334,36 +333,33 @@ Central Coast of California?
   How does urban land cover surrounding urban gardens influence observed
   arthropod abundance and richness?
 \item
-  How do different garden characteristics and microhabitats influence
-  arthropod abundance and richness?
+  How do different garden characteristics and micro-habitats influence
+  arthropod abundance and richness and soil health?
 \end{enumerate}
 
 \subsection{Exploratory Data Analysis}\label{exploratory-data-analysis}
 
-The first set of questions to be explored for the broader project
-included the following:
+We explored how local garden characteristics and broader landscape
+contexts influence below-ground biodiversity and soil health indicators.
+Given the multi-scale variation in our data set, we decided to assess
+the interactions between local and landscape factors on soil health and
+soil arthropods separately.~
+
+\textbf{Garden Landscape Factors, Soil Arthropods, and Soil Health}
+
+\emph{EDA Guiding Questions}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{How do land cover and garden-level characteristics affect
-  arthropod abundance and richness?}
+  How do land cover classifications (urban vs.~green) affect arthropod
+  abundance and richness in garden beds and pathways?
 \item
-  \textbf{How do soil health indicators, namely ammonium (NH4), nitrate
-  (NO3), and CBH enzyme activity influence arthropod abundance and
-  richness?}
+  How do soil health indicators, namely ammonium (NH4), nitrate (NO3),
+  and CBH enzyme activity influence arthropod abundance and richness?
 \end{enumerate}
 
-For this portion of EDA, we explored the distributions of the variables
-of interest and performed some simple comparisons of how they all seemed
-to influence one another.~
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Land Cover, Garden Characteristics, and Arthropods}
-\end{enumerate}
+\textbf{Part 1: Land Cover and Soil Arthropods}
 
 While examining land cover, we focused on urban land cover (urban250m)
 as a variable of interest. There was a lot of variability in the
@@ -377,13 +373,7 @@ a correlation coefficient of 0.46. Looking at garden characteristics
 versus total arthropod count, there was not any strong relationship
 between any of the variables.~
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{1}
-\tightlist
-\item
-  \textbf{Soil Health Indicators and Arthropods}
-\end{enumerate}
+\textbf{Part 2: Soil Health Indicators and Arthropods}
 
 In order to do some exploratory analysis on the relationship between
 soil health indicators and arthropod abundance and richness, we averaged
@@ -403,13 +393,62 @@ so small, this would also give the model less to work with. Plots of NO3
 and NH4 against Total Arthropod Count did show some clustering on the
 bottom left hand side.
 
+\textbf{Local Garden Characteristics, Soil Arthropods, and Soil Health}
+
+\emph{EDA Guiding Questions}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Do the number of different class types (n\_class) and arthropod
+  abundance (total number of soil arthropods) vary by micro-habitat
+  (garden bed vs pathway) across garden sites?
+\item
+  Does soil inorganic nitrogen content and enzyme activity vary by
+  micro-habitat types?
+\item
+  How does average ground cover affect soil arthropod abundance and
+  richness in garden beds and pathways ?
+\item
+  How does average ground cover affect inorganic nitrogen content and
+  enzyme activity in garden beds and pathways?
+\end{enumerate}
+
+\textbf{Part 3: Micro-habitat, Soil Arthropods, and Soil Health}
+
+Garden beds and garden pathways experience different types and
+intensities of disturbance. Weeding, tilling, and other maintenance and
+management practices can deter or increase soil arthropod diversity.
+Given our prior knowledge of common practices in each garden, we decided
+it was important to compare how arthropods varied between beds and
+pathways across sites. To do this, we made multiple boxplots to
+visualize how arthropod class richness varied by micro-habitat type in
+each garden. We also created a boxplot to explore how inorganic nitrogen
+varied in beds and pathways.~
+
+\textbf{Part 4: Ground Cover, Soil Arthropods, and Soil Health}
+
+Our approach to exploring the association between local garden
+characteristics and microhabitat types (garden bed vs pathway) on soil
+arthropods was informed by observations made during field work and
+results from previous research projects. Specifically, ground cover
+varies significantly across garden sites and its composition can
+influence soil properties and soil fauna. Our data set included seven
+ground cover types (e.g.~mulch, litter, bare soil, grass), but we
+decided to focus on mulch given our understanding that mulch can play a
+role as slow-decomposing organic material and arthropod habitat.
+Additionally, the values for average percent mulch cover varied from
+0.13\% (min) to 46.13\% (max). We visualized these variables using a
+scatter plot which suggested a strong positive correlation with average
+arthropods class richness, arthropod abundance, nitrate (NO3) content
+and a slight negative correlation with average ammonium (NH4) content.
+
 \subsection{Methods}\label{methods}
 
-For the data and questions this project is trying to answer, we utilized
-\textbf{generalized linear mixed models} to analyze our data. Using
-GLMMs was the appropriate choice because of the structure of our data,
-which would lead to more complex models than is feasible from using a
-simple linear regression.~
+We utilized \textbf{generalized linear mixed models} to analyze our
+data. Using GLMMs was the appropriate choice because of the structure of
+our data, which would lead to more complex models than is feasible from
+using a simple linear regression.~
 
 The dataset is quite nested, consisting of 15 garden sites that are
 separated into observations for two microhabitats (garden bed vs.~path)
@@ -551,13 +590,19 @@ outcome variables.
 
 }
 
-\caption{Figure 4: Code Output (Soil Health and Arthropods)}
+\caption{Code Output (Soil Health and Arthropods)}
 
 \end{figure}%
 
-\begin{verbatim}
-The output of the second model, which includes an interaction term, “microhabitat”, suggests that again, microhabitat has a strong independent effect on abundance, as well as an interaction effect on NH4, NO3, and CBH activity. Additionally, it also appears that CBH might have a main effect on abundance, though the p-value is on the boundary of statistical significance. Models that run the same predictors and interaction with Arthropod Class Count as the outcome did not yield any statistically significant results and are therefore not displayed in this report.
-\end{verbatim}
+The output of the second model, which includes an interaction term,
+``microhabitat'', suggests that again, microhabitat has a strong
+independent effect on abundance, as well as an interaction effect on
+NH4, NO3, and CBH activity. Additionally, it also appears that CBH might
+have a main effect on abundance, though the p-value is on the boundary
+of statistical significance. Models that run the same predictors and
+interaction with Arthropod Class Count as the outcome did not yield any
+statistically significant results and are therefore not displayed in
+this report.
 
 \paragraph{Diagnostic Plots}\label{diagnostic-plots}
 
@@ -574,11 +619,78 @@ further fit a proper model.
 \subsubsection{Modeling Ground Cover and Soil Arthropod Class
 Types}\label{modeling-ground-cover-and-soil-arthropod-class-types}
 
+To assess the interaction between ground cover and soil arthropod class
+richness, we created a GLMM with class richness (n\_class) as the
+response variable, average percent mulch cover and micro-habitat as
+predictor variables, and garden site as a random variable. Our model
+output suggests that increasing average percent mulch cover is
+associated with increasing associated class richness (p = 0.00376).
+However, there was no statistically significant evidence that arthropod
+class richness differs between garden beds and garden pathways. Our
+diagnostics plots (Figure 1) show no significant evidence of deviations
+from the expected residual distribution, dispersion, or outliers.~
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=4.16667in,height=\textheight,keepaspectratio]{FinalReport_files/mediabag/sQ6YMAAAAGSURBVAMAxG.png}
+
+}
+
+\caption{Figure 1: Mulch, micro-habitat, and soil arthropod class
+richness model diagnostics}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=4.16667in,height=\textheight,keepaspectratio]{FinalReport_files/mediabag/seYbgQAAAAZJREFUAwDx.png}
+
+}
+
+\caption{Figure 2: Relationship between mean percent mulch cover and
+mean arthropod class richness}
+
+\end{figure}%
+
 \subsubsection{Modeling Ground Cover and Total Arthropod
 Abundance}\label{modeling-ground-cover-and-total-arthropod-abundance}
 
+We modeled the relationship between mulch cover and total arthropod
+abundance using a GLMM with the same additional variables as our
+arthropod class richness model. Total soil arthropod abundance exhibited
+a significant interaction between mulch cover and micro-habitat (p
+\textless{} 0.001). The positive interaction suggests that the
+association between average mulch cover and arthropod abundance was
+stronger in pathways compared to garden beds. The main effect of the
+mulch cover and micro-habitat variables were not significant.
+
 \subsubsection{Modeling Ground Cover and Soil Inorganic Nitrogen
 Content}\label{modeling-ground-cover-and-soil-inorganic-nitrogen-content}
+
+In addition to soil arthropod diversity, we were interested in the
+association between ground cover and soil health metrics. To explore
+this relationship, we created two GLMMs with nitrate and ammonium as our
+response variables, mulch and microhabitat as predictor variables, and
+garden site as our random variable. Our model outputs suggest that mulch
+has no significant association with ammonium nitrogen content. Yet,
+garden pathways have approximately two times higher expected ammonium
+(exp(0.6908) = \textasciitilde1.99, p = 0.002) than garden beds. On the
+other hand, mulch has a significant positive association with nitrate
+ammonium although there was no statistically significant variation
+between beds and pathways. It is important to note that while our models
+had significant outputs, our diagnostic plots suggested possible
+deviations in the expected residual distributions.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=4.16667in,height=\textheight,keepaspectratio]{FinalReport_files/mediabag/uzAAAAAASUVORK5CYII=.png}
+
+}
+
+\caption{Figure 3: Relationship between mean percent much cover and mean
+inorganic nitrogen content}
+
+\end{figure}%
 
 \subsection{Discussion and
 Conclusions}\label{discussion-and-conclusions}
@@ -586,18 +698,24 @@ Conclusions}\label{discussion-and-conclusions}
 \subsubsection{Garden \& Landscape Features, Soil Health Indicators, and
 Arthropods:}\label{garden-landscape-features-soil-health-indicators-and-arthropods}
 
-One model describing the effect of urban land cover and garden plant
+Our model describing the effect of urban land cover and garden plant
 characteristics on arthropod abundance with an interaction term
-suggested that the interaction of microhabitat on \% of urban land cover
-might lead to a positive effect on arthropod abundance, while the same
-interaction might produce a negative effect of the number of plant
+suggested that the interaction of micro-habitat on \% of urban land
+cover might lead to a positive effect on arthropod abundance, while the
+same interaction might produce a negative effect of the number of plant
 species on arthropod abundance.~
 
-\begin{verbatim}
-Similarly, a model exploring the relationship between the three soil health indicators and arthropod abundance and an interaction term suggested that not only does microhabitat exhibit an independent positive effect on arthropod abundance, but also a positive interaction effect on nitrate and negative interaction effects on ammonium and CBH levels. 
+Similarly, a model exploring the relationship between the three soil
+health indicators and arthropod abundance and an interaction term
+suggested that not only does micro-habitat exhibit an independent
+positive effect on arthropod abundance, but also a positive interaction
+effect on nitrate and negative interaction effects on ammonium and CBH
+levels.~
 
-This could suggest that the change in microhabitat has an association with soil health and garden characteristics. In context, this makes sense as a garden path would have a different surface and management than a garden bed. 
-\end{verbatim}
+This could suggest that the change in micro-habitat has an association
+with soil health and garden characteristics. In context, this makes
+sense as a garden path would have a different surface and management
+than a garden bed.~
 
 However, the diagnostic plots suggested that this data was not fitted
 into an appropriate model which indicates that these findings should not
@@ -605,74 +723,103 @@ be labeled as valid. Further model exploration is needed to examine
 whether the patterns found in this analysis reflect what is actually
 happening in context.
 
+Our models assessing the relationship between garden characteristics,
+soil arthropods, and soil properties suggest greater mulch cover may
+provide additional organic matter inputs to areas of the garden
+(pathways) that are not cultivated and provide habitat resources for
+soil fauna and microorganisms, biological communities that influence
+organic matter decomposition and nutrient transformations.
+
 \subsubsection{Local Garden Characteristics, Arthropods, and Soil
 Ecology:}\label{local-garden-characteristics-arthropods-and-soil-ecology}
 
 \subsubsection{Limitations and Future
 Directions}\label{limitations-and-future-directions}
 
-The sample size is small with only 15 garden samples making up the
-dataset, which indicates a potentially lower statistical power as well
-as a possibility that the lower observation count is affecting the
+The sample size is small with only 15 garden samples making up the data
+set, which indicates a potentially lower statistical power as well as a
+possibility that the lower observation count is affecting the
 distribution families used in our modeling. This is only the first round
 of data collection on these sites, and further measurements would boost
 the statistical power and perhaps reveal a different distribution family
 to be used for analysis.
 
-\begin{verbatim}
-Additionally, there are a number of other factors that were not measured that may be impactful on the variables of interest. For example, other garden management types such as the use of compost or cover crops were not recorded. These may be patterns that are missing from this data analysis and could be implicated in a subsequent project.
+Additionally, there are a number of other factors that were not measured
+that may be impactful on the variables of interest. For example, other
+garden management types such as the use of compost or cover crops were
+not recorded. These may be patterns that are missing from this data
+analysis and could be implicated in a subsequent project.
 
-As the discussion indicates, microhabitat appeared to have a strong independent effect in some models. The analysis did not extend to setting microhabitat as a random effect, which may reveal some patterns that were not shown in the current models. This could be a future direction for modeling.
+As the discussion indicates, micro-habitat appeared to have a strong
+independent effect in some models. The analysis did not extend to
+setting micro-habitat as a random effect, which may reveal some patterns
+that were not shown in the current models. This could be a future
+direction for modeling.
 
-Lastly, the garden sites sampled are located in three distinct regions across the Central Coast, and measurements related to microclimates that may be present were not taken into account. This suggests that a further project might find some use in reporting climate data to incorporate into later modeling.
-\end{verbatim}
+Lastly, the garden sites sampled are located in three distinct regions
+across the Central Coast, and measurements related to micro-climates
+that may be present were not taken into account. This suggests that a
+further project might find some use in reporting climate data to
+incorporate into later modeling.
 
 \subsection{References}\label{references}
 
-paste references here
+Adetsu, D. V., Arthur, E., Fu, Y., Cornelis, W., \& Lamandé, M. (2024).
+Exploratory assessment of the SLAKES method to characterize aggregate
+stability across diverse soil types. Soil Science Society of America
+Journal, 88(4), 1086-1099.
 
-\section{Supporting information}\label{supporting-information}
+Altieri, M. A., Salazar-Rojas, A., Nicholls, C. I., \& Giacomelli, A.
+(2025). Unleashing the potential of urban agroecology to reach
+biodiversity conservation, food security and climate resilience.
+Agriculture, 15(9), 909.
 
-\paragraph*{S1 Fig.}
-\label{s1-fig}
-{\textbf{Bold the title sentence.}} Add descriptive text after the title
-of the item (optional).
+Angst, G., Potapov, A., Joly, F. X., Angst, Š., Frouz, J., Ganault, P.,
+\& Eisenhauer, N. (2024). Conceptualizing soil fauna effects on labile
+and stabilized soil organic matter. Nature Communications, 15(1), 5005.
 
-\paragraph*{S2 Fig.}
-\label{s2-fig}
-{\textbf{Lorem ipsum.}} Maecenas convallis mauris sit amet sem ultrices
-gravida. Etiam eget sapien nibh. Sed ac ipsum eget enim egestas
-ullamcorper nec euismod ligula. Curabitur fringilla pulvinar lectus
-consectetur pellentesque.
+Coull, B. A. \& Agresti, A. (2003). Generalized log-linear models with
+random effects, with application to smoothing contingency tables.
+Statistical Modeling, 3, 251-271.
 
-\paragraph*{S1 File.}
-\label{s1-file}
-{\textbf{Lorem ipsum.}}
+Culliney, T. W. (2013). Role of arthropods in maintaining soil
+fertility. Agriculture, 3(4), 629-659.
 
-\paragraph*{S1 Video.}
-\label{s1-video}
-{\textbf{Lorem ipsum.}} Maecenas convallis mauris sit amet sem ultrices
-gravida. Etiam eget sapien nibh. Sed ac ipsum eget enim egestas
-ullamcorper nec euismod ligula. Curabitur fringilla pulvinar lectus
-consectetur pellentesque.
+Doane, T. A., \& Horwáth, W. R. (2003). Spectrophotometric determination
+of nitrate with a single reagent. Analytical letters, 36(12), 2713-2722.
 
-\paragraph*{S1 Appendix.}
-\label{s1-appendix}
-{\textbf{Lorem ipsum.}} Maecenas convallis mauris sit amet sem ultrices
-gravida. Etiam eget sapien nibh. Sed ac ipsum eget enim egestas
-ullamcorper nec euismod ligula. Curabitur fringilla pulvinar lectus
-consectetur pellentesque.
+Don, A., Seidel, F., Leifeld, J., Kätterer, T., Martin, M., Pellerin,
+S., Emde, D., Seitz, D., \& Chenu, C. (2024). Carbon sequestration in
+soils and climate change mitigation---Definitions and pitfalls. Global
+Change Biology, 30(1), e16983.
 
-\paragraph*{S1 Table.}
-\label{s1-table}
-{\textbf{Lorem ipsum.}} Maecenas convallis mauris sit amet sem ultrices
-gravida. Etiam eget sapien nibh. Sed ac ipsum eget enim egestas
-ullamcorper nec euismod ligula. Curabitur fringilla pulvinar lectus
-consectetur pellentesque.
+Egerer, M. H., Philpott, S. M., Liere, H., Jha, S., Bichier, P., \& Lin,
+B. B. (2018). People or place? Neighborhood opportunity influences
+community garden soil properties and soil-based ecosystem services.
+International Journal of Biodiversity Science, Ecosystem Services \&
+Management, 14(1), 32--44.~
+
+German, D. P., Weintraub, M. N., Grandy, A. S., Lauber, C. L., Rinkes,
+Z. L., \& Allison, S. D. (2011). Optimization of hydrolytic and
+oxidative enzyme methods for ecosystem studies. Soil Biology and
+Biochemistry, 43(7), 1387-1397.
+
+Lami, F., Zavatta, L., Morelli, A., Ciurli, A., Bazzocchi, G. G., \&
+Vecchi, M. (2026). Complex interactions between local habitat features,
+landscape factors and seasonality shape soil microarthropod communities
+in urban green areas. Urban Ecosystems, 29(2)
+
+Lin, B. B., Egerer, M. H., Liere, H., Jha, S., Bichier, P., \& Philpott,
+S. M. (2018). Local- and landscape-scale land cover affects microclimate
+and water use in urban gardens. Science of The Total Environment,
+610--611, 570--575.~
+
+Neher, D. A., \& Barbercheck, M. E. (2019). Soil microarthropods and
+soil health: Intersection of decomposition and pest suppression in
+agroecosystems. Insects, 10(12), 414.
 
 
 \nolinenumbers
-  \bibliography{bibliography.bib}
 
 
 \end{document}
